@@ -5,7 +5,7 @@ import * as S from './styles'
 import HeroImage from '../../../assets/images/heroImage2.jpeg'
 
 const WHATSAPP_URL =
-  'https://wa.me/+5582996727126?text=' +
+  'https://wa.me/+5582993947572?text=' +
   encodeURIComponent('Olá, Ticiana! Vim do site e gostaria agendar uma sessão de psicoterapia.')
 
 export const Hero: React.FC = () => {

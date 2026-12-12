@@ -2,7 +2,7 @@ import * as S from './styles'
 import { FaWhatsapp } from 'react-icons/fa'
 
 const WHATSAPP_URL =
-  'https://wa.me/+5582996727126?text=' +
+  'https://wa.me/+5582993947572?text=' +
   encodeURIComponent('Oi, gostaria de agendar um horário.')
 
 const WhatsAppButton = () => {

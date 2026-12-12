@@ -3,7 +3,7 @@ import { Calendar, Video, HeartHandshake, ArrowRight } from 'lucide-react'
 import * as S from './styles'
 
 const WHATSAPP_URL =
-  'https://wa.me/+5582996727126?text=' +
+  'https://wa.me/+5582993947572?text=' +
   encodeURIComponent(
     'Olá, Ticiana! Gostaria de agendar minha primeira consulta com você.'
   )

@@ -46,7 +46,7 @@ const Header = () => {
 
           <S.Actions>
             <S.HeaderLink 
-              href="https://wa.me/+5582996727126?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Psic%C3%B3loga%20Ticiana%20Moura."
+              href="https://wa.me/+5582993947572?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Psic%C3%B3loga%20Ticiana%20Moura."
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Agende sua consulta pelo WhatsApp com a Psicóloga Ticiana Moura"

@@ -4,7 +4,7 @@ import { ChevronDown, MessageCircle } from 'lucide-react'
 import * as S from './styles'
 
 const WHATSAPP_URL =
-  'https://wa.me/+5582996727126?text=Ol%C3%A1%2C%20Ticiana!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20psicoterapia.'
+  'https://wa.me/+5582993947572?text=Ol%C3%A1%2C%20Ticiana!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20psicoterapia.'
 
 const faqs = [
   {
