@@ -8,6 +8,7 @@ const palette = {
   sandDark: '#C4AD98',
   brown: '#422e22',
   brownSoft: '#6b4a36',
+  brownDeep: '#3a281d',
   white: '#ffffff',
 }
 
@@ -62,10 +63,19 @@ export const Eyebrow = styled(motion.span)`
   margin-bottom: 12px;
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.5;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: ${palette.brownSoft};
-  opacity: 0.9;
+  opacity: 1;
+
+  /* Com o CRP o texto fica longo: reduz o espaçamento e permite quebra */
+  @media (max-width: ${breakpoints.tablet}) {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    max-width: 320px;
+    text-wrap: balance;
+  }
 `
 
 export const HeroTitle = styled(motion.h1)`
@@ -73,7 +83,7 @@ export const HeroTitle = styled(motion.h1)`
   font-family: 'DM Serif Display', serif;
   font-weight: 400;
   line-height: 1.14;
-  font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.4rem);
+  font-size: clamp(2rem, 1.35rem + 3vw, 3.2rem);
   color: ${palette.brown};
   text-wrap: balance;
 
@@ -87,10 +97,10 @@ export const HeroTitle = styled(motion.h1)`
 
 export const HeroDescription = styled(motion.p)`
   margin: 0 0 28px;
-  max-width: 470px;
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  max-width: 500px;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
   line-height: 1.6;
-  color: rgba(66, 46, 34, 0.85);
+  color: rgba(66, 46, 34, 0.92);
 
   @media (max-width: ${breakpoints.tablet}) {
     margin-bottom: 24px;
@@ -109,46 +119,68 @@ export const HeroActions = styled(motion.div)`
   }
 `
 
+/*
+ * Botão principal em marrom escuro com texto branco: contraste alto
+ * (cerca de 13:1) e muito mais destaque sobre o fundo areia.
+ *
+ * Para voltar à versão branca, troque:
+ *   background -> ${palette.white}
+ *   color      -> ${palette.brownSoft}
+ *   svg color  -> ${palette.brownSoft}
+ */
 export const HeroButton = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 32px;
   border-radius: 999px;
-  /* Fundo claro para criar contraste limpo sobre o fundo areia */
-  background: ${palette.white};
-  color: ${palette.brownSoft};
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: ${palette.brownDeep};
+  color: ${palette.white};
+  border: 1px solid ${palette.brownDeep};
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-  box-shadow: 0 10px 24px -6px rgba(66, 46, 34, 0.22);
+  box-shadow: 0 12px 26px -8px rgba(66, 46, 34, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 
   svg {
-    color: ${palette.brownSoft};
+    flex-shrink: 0;
+    color: ${palette.white};
   }
 
   &:hover {
     transform: translateY(-2px);
-    background: #fbf9f6;
-    box-shadow: 0 14px 28px -6px rgba(66, 46, 34, 0.3);
+    background: #2e1e15;
+    box-shadow: 0 16px 30px -8px rgba(66, 46, 34, 0.55);
   }
 
   &:active {
     transform: scale(0.98);
   }
 
+  &:focus-visible {
+    outline: 3px solid ${palette.white};
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px ${palette.brownDeep};
+  }
 
   @media (max-width: ${breakpoints.tablet}) {
     width: 100%;
     max-width: 380px;
+    padding: 0 24px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
   }
 `
 
@@ -156,12 +188,13 @@ export const TrustHint = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8rem;
-  color:${palette.brown};
+  font-size: 0.9rem;
+  color: ${palette.brown};
   font-weight: 500;
   padding-left: 4px;
 
   svg {
+    flex-shrink: 0;
     color: ${palette.brown};
   }
 
@@ -210,5 +243,41 @@ export const ImageFrame = styled.div`
     height: 100%;
     object-fit: cover;
     object-position: center top;
+  }
+`
+
+/* Botão flutuante de WhatsApp: só aparece no tablet/mobile */
+export const FloatingWhatsApp = styled.a`
+  display: none;
+
+  @media (max-width: ${breakpoints.tablet}) {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: ${palette.brownDeep};
+    color: ${palette.white};
+    box-shadow: 0 10px 24px -6px rgba(66, 46, 34, 0.55);
+    transition: transform 0.2s ease;
+
+    &:active {
+      transform: scale(0.94);
+    }
+
+    &:focus-visible {
+      outline: 3px solid ${palette.white};
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px ${palette.brownDeep};
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `
