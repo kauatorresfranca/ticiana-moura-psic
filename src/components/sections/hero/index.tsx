@@ -13,7 +13,7 @@ const CRP = 'CRP 15/1563'
 
 // ID/rótulo da conversão do Google Ads (Metas > Conversões > Detalhes da tag)
 // Formato: 'AW-123456789/AbCdEfGhIjKlMnOp'
-const GOOGLE_ADS_CONVERSION = 'AW-XXXXXXXXX/YYYYYYYYYYYY'
+const GOOGLE_ADS_CONVERSION = 'AW-18509326460/TrlBCJibn58dEPzQ9_lE'
 
 const WHATSAPP_URL =
   'https://wa.me/5582993947572?text=' +
